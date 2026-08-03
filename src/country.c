@@ -65,6 +65,13 @@ static int push_country_info(lua_State * L, int first_arg_idx, int id)
 
   int i = 0;
 
+  if (id == 0)
+  {
+    lua_pushnil(L);
+    lua_pushliteral(L, "not found");
+    return 2;
+  }
+
   if (need_all)
   {
     nargs = NUM_OPTS;
